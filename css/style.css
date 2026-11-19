@@ -1,0 +1,321 @@
+/* Fluid page widths and base typography */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    background-color: #f4f2eb;
+    color: #293832;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 100%;
+    line-height: 1.65;
+}
+
+body {
+    margin: 1rem auto;
+    max-width: 54rem;
+    width: 92%;
+}
+
+h1, h2, h3 {
+    color: #173e33;
+    line-height: 1.25;
+}
+
+h1, h2 {
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin: 0 0 0.75rem;
+}
+
+h2 {
+    border-bottom: 1px solid #dce4da;
+    font-size: 1.75rem;
+    margin: 0 0 1.25rem;
+    padding-bottom: 0.65rem;
+}
+
+h3 {
+    font-size: 1.125rem;
+    margin: 1.25rem 0 0.4rem;
+}
+
+p {
+    margin: 0 0 0.75rem;
+}
+
+strong {
+    color: #173e33;
+}
+
+/* Link states follow the order in the guidebook. */
+a {
+    color: #21584a;
+    font-weight: 700;
+}
+
+a:visited {
+    color: #654477;
+}
+
+a:hover {
+    background-color: #d8e9e0;
+    color: #173e33;
+}
+
+a:focus {
+    outline: 2px solid #246b57;
+}
+
+a:active {
+    background-color: #173e33;
+    color: #ffffff;
+}
+
+/* The portrait stacks above the introduction on small screens. */
+.portfolio-card {
+    background-color: #fffefa;
+    border: 1px solid #dce4da;
+    border-radius: 1rem;
+    box-shadow: 0 0.3rem 1.1rem rgba(23, 62, 51, 0.08);
+    margin-bottom: 1.25rem;
+    padding: 1.25rem;
+}
+
+header.portfolio-card {
+    background-color: #e8efe5;
+    border-top: 4px solid #2f6c59;
+    display: flow-root;
+}
+
+header img {
+    background-color: #fffefa;
+    border-radius: 0.75rem;
+    box-shadow: 0 0.2rem 0.75rem rgba(23, 62, 51, 0.15);
+    display: block;
+    height: auto;
+    margin-bottom: 1rem;
+    max-width: 12rem;
+    padding: 0.25rem;
+    width: 100%;
+}
+
+header p {
+    color: #3f554b;
+    font-size: 1.125rem;
+    max-width: 29rem;
+}
+
+.email-link {
+    background-color: #fffefa;
+    border: 1px solid #c3d6c9;
+    border-radius: 0.5rem;
+    display: inline-block;
+    padding: 0.4rem 0.65rem;
+}
+
+.deck-nav {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 0 auto 0.75rem;
+    max-width: 36rem;
+}
+
+.deck-nav a {
+    align-content: center;
+    background: #fffefa;
+    border: 1px solid #c3d6c9;
+    border-radius: 0.7rem;
+    color: #21584a;
+    display: grid;
+    font-size: 0.875rem;
+    justify-items: center;
+    line-height: 1.2;
+    min-height: 3.25rem;
+    padding: 0.35rem 0.125rem;
+    text-decoration: none;
+}
+
+.deck-nav span {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.25rem;
+    line-height: 1;
+    margin-bottom: 0.125rem;
+}
+
+.deck-nav a:nth-child(even) span {
+    color: #9b3a49;
+}
+
+.deck-nav a:focus-visible,
+.portfolio-card:focus-visible {
+    outline: 2px solid #246b57;
+    outline-offset: 3px;
+}
+
+.deck-nav[role="tablist"] {
+    margin-bottom: -0.5rem;
+}
+
+.deck-nav [role="tab"] {
+    box-shadow: 0 0.15rem 0.5rem rgb(23 62 51 / 12%);
+    padding-bottom: 1rem;
+    position: relative;
+    transform: translateY(var(--lift, 0)) rotate(var(--fan-angle, 0deg));
+    transform-origin: center bottom;
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease;
+}
+
+.deck-nav [role="tab"]:where(:first-child) { --fan-angle: -5deg; }
+.deck-nav [role="tab"]:where(:nth-child(2)) { --fan-angle: -2deg; }
+.deck-nav [role="tab"]:where(:nth-child(3)) { --fan-angle: 2deg; }
+.deck-nav [role="tab"]:where(:last-child) { --fan-angle: 5deg; }
+
+.deck-nav [role="tab"]:hover,
+.deck-nav [role="tab"]:focus-visible {
+    --lift: -0.3rem;
+    z-index: 1;
+}
+
+.deck-nav [aria-selected="true"] {
+    --fan-angle: 0deg;
+    --lift: -0.5rem;
+    background-color: #dcebe1;
+    border-color: #769a88;
+    z-index: 2;
+}
+
+.deck.is-stacked {
+    isolation: isolate;
+    margin-bottom: 2.25rem;
+    position: relative;
+    touch-action: pan-y pinch-zoom;
+    z-index: 3;
+}
+
+.deck.is-drawing {
+    clip-path: inset(-2rem -4rem -1.25rem);
+}
+
+body:has(.deck.is-stacked) {
+    overflow-x: clip;
+    overflow-anchor: none;
+}
+
+.deck.is-stacked::before,
+.deck.is-stacked::after {
+    background-color: #e2ebe1;
+    border: 1px solid #bdcec2;
+    border-radius: 0 0 1rem 1rem;
+    bottom: -0.35rem;
+    content: "";
+    height: 1.5rem;
+    left: 0.6rem;
+    pointer-events: none;
+    position: absolute;
+    right: 0.6rem;
+    z-index: -1;
+}
+
+.deck.is-stacked::before {
+    bottom: -0.7rem;
+    box-shadow: 0 0.4rem 0 -0.08rem #bdcec2, 0 0.5rem 0.8rem rgb(23 62 51 / 12%);
+    left: 1.15rem;
+    right: 1.15rem;
+}
+
+.deck.is-stacked .portfolio-card {
+    margin-bottom: 0;
+    position: relative;
+    z-index: 1;
+}
+
+.deck.is-stacked .portfolio-card[inert] {
+    inset: 0 0 auto;
+    pointer-events: none;
+    position: absolute;
+    z-index: 0;
+}
+
+.portfolio-card[hidden] {
+    display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .deck-nav [role="tab"] {
+        transition: none;
+    }
+}
+
+/* Project details and contact */
+article {
+    background-color: #f2f5ee;
+    border-left: 3px solid #699482;
+    border-radius: 0.5rem;
+    margin-top: 1rem;
+    padding: 1rem;
+}
+
+article h3 {
+    margin-top: 0;
+}
+
+article p, footer {
+    color: #435950;
+}
+
+article p {
+    font-size: 0.9375rem;
+}
+
+section ul {
+    margin: 0.75rem 0 0;
+    padding-left: 1.25rem;
+}
+
+section li {
+    margin-bottom: 0.5rem;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid #cbd8ce;
+    margin: 1.5rem 0 1rem;
+}
+
+footer {
+    padding-bottom: 1rem;
+}
+
+small {
+    font-size: 0.875rem;
+}
+
+/* Float the portrait beside the introduction when there is room. */
+@media (min-width: 40rem) {
+    body {
+        margin: 2.5rem auto;
+        width: 88%;
+    }
+
+    .portfolio-card {
+        padding: 2rem;
+    }
+
+    h1 {
+        font-size: 3.5rem;
+    }
+
+    header img {
+        float: right;
+        margin: 0 0 0.5rem 1.5rem;
+        width: 32%;
+    }
+
+    article {
+        padding: 1.25rem;
+    }
+}
