@@ -250,6 +250,81 @@ body:has(.deck.is-stacked) {
     }
 }
 
+/* Education */
+.term-grades {
+    background: #f2f5ee;
+    border-left: 3px solid #699482;
+    border-radius: 0.5rem;
+    margin-top: 1rem;
+    padding-inline: 1rem;
+}
+
+.term-grades summary {
+    color: #21584a;
+    cursor: pointer;
+    padding-block: 0.85rem;
+}
+
+.term-grades summary:hover > strong {
+    text-decoration: underline;
+}
+
+.term-grades summary span {
+    float: right;
+}
+
+.term-grades table {
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+    text-align: left;
+    width: 100%;
+}
+
+.term-grades :is(th, td) {
+    border-top: 1px solid #dce4da;
+    padding: 0.55rem 0;
+}
+
+.term-grades tr > :first-child {
+    padding-right: 0.75rem;
+    white-space: nowrap;
+}
+
+.term-grades tr > :last-child {
+    font-variant-numeric: tabular-nums;
+    font-weight: bold;
+    padding-left: 0.5rem;
+    text-align: right;
+}
+
+@media (max-width: 39.99rem) {
+    .term-grades summary span {
+        display: block;
+        float: none;
+    }
+
+    .term-grades tr {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        border-top: 1px solid #dce4da;
+        padding-block: 0.5rem;
+    }
+
+    .term-grades :is(th, td) {
+        border: none;
+        padding-block: 0;
+    }
+
+    .term-grades thead th:nth-child(2) {
+        display: none;
+    }
+
+    .term-grades td:nth-child(2) {
+        grid-area: 2 / 1 / 3 / 3;
+        color: #435950;
+    }
+}
+
 /* Project details and contact */
 article {
     background-color: #f2f5ee;
