@@ -6,6 +6,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <link rel="stylesheet" href="css/style.css">
         <script src="js/deck.js" defer></script>
+        <script src="js/contact.js" defer></script>
 
         <title> xianning peng </title>
 
@@ -27,7 +28,7 @@
                 <img src="assets/images/profile-picture.jpeg" alt="Xianning Peng" width="3607" height="2517">
                 <h1 id="profile-title">Xianning Peng</h1>
                 <p>I am a first-year computer science student at the University of Waterloo.</p>
-                <a class="contact-link" href="mailto:x7peng@uwaterloo.ca">Email</a>
+                <button class="contact-link" aria-haspopup="dialog" aria-controls="contact">Email</button>
                 <a class="contact-link" href="https://www.linkedin.com/in/xianning-peng">LinkedIn</a>
             </header>
 
@@ -112,9 +113,22 @@
 
         <footer>
             <hr>
-            <p><a href="mailto:x7peng@uwaterloo.ca">Contact Xianning</a></p>
+            <p><button id="open-contact" aria-haspopup="dialog" aria-controls="contact">Contact Xianning</button></p>
             <p><small>&copy; 2026 Xianning Peng. All rights reserved.</small></p>
         </footer>
+
+        <dialog id="contact" aria-labelledby="contact-title" closedby="any">
+            <form method="dialog">
+                <button aria-label="Close contact window">&times;</button>
+            </form>
+            <h2 id="contact-title">Contact Xianning</h2>
+            <div class="contact-email">
+                <a href="mailto:xianningpeng07@gmail.com">xianningpeng07@gmail.com</a>
+                <button class="contact-link" id="copy-email">Copy email</button>
+            </div>
+            <p role="status"></p>
+            <a class="contact-link" href="https://www.linkedin.com/in/xianning-peng">LinkedIn</a>
+        </dialog>
 
 
     </body>

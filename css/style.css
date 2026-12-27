@@ -290,6 +290,97 @@ footer {
     padding-bottom: 1rem;
 }
 
+button {
+    background: none;
+    border: 0;
+    color: #21584a;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+    padding: 0;
+}
+
+#open-contact {
+    text-decoration: underline;
+}
+
+button:hover {
+    background-color: #d8e9e0;
+}
+
+#contact {
+    background: #fffefa;
+    border: 0;
+    border-top: 4px solid #2f6c59;
+    border-radius: 1rem;
+    box-shadow: 0 1rem 3rem rgb(23 62 51 / 22%);
+    color: inherit;
+    padding: 1.5rem;
+    width: min(92%, 26rem);
+}
+
+#contact::backdrop {
+    background: rgb(12 35 28 / 45%);
+}
+
+#contact form {
+    float: right;
+}
+
+#contact form button {
+    border-radius: 50%;
+    font-size: 1.5rem;
+    line-height: 1;
+    width: 2.25rem;
+    height: 2.25rem;
+}
+
+.contact-email {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    overflow-wrap: anywhere;
+    user-select: text;
+}
+
+#contact [role="status"] {
+    color: #21584a;
+    font-size: 0.875rem;
+    min-height: 1.65em;
+}
+
+#contact > a {
+    background: #21584a;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    width: 100%;
+}
+
+#contact > a:hover {
+    background: #173e33;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    #contact[open] {
+        animation: show-contact 220ms ease-out;
+    }
+
+    #contact[open]::backdrop {
+        animation: fade-in 220ms ease-out;
+    }
+}
+
+@keyframes show-contact {
+    from { opacity: 0; transform: translateY(0.8rem); }
+}
+
+@keyframes fade-in {
+    from { opacity: 0; }
+}
+
 small {
     font-size: 0.875rem;
 }
